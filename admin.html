@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DISTORE ADMIN</title>
+<style>body{font-family:Arial;margin:0;background:#0F172A;color:white;padding:15px}
+input{width:92%;padding:12px;border-radius:10px;border:none;font-size:16px;margin:8px 0}
+button{padding:12px 16px;border:none;border-radius:10px;font-weight:bold;cursor:pointer}
+.card{background:white;color:#111;border-radius:12px;padding:14px;margin:12px 0}
+.baru{border-left:6px solid #E11D48}.proses{border-left:6px solid #F59E0B}.selesai{border-left:6px solid #22C55E;opacity:.7}
+</style></head><body>
+<h2>🔐 DISTORE ADMIN</h2>
+<div id="login"><input id="pw" type="password" placeholder="Password admin"><br>
+<button style="background:#E11D48;color:white;width:100%" onclick="masuk()">MASUK</button></div>
+<div id="isi" style="display:none">
+<button onclick="load()" style="background:#22C55E;color:white">🔄 Refresh Pesanan</button>
+<p id="jml"></p><div id="list"></div></div>
+<script>
+const API="https://distore-app.ngabangaldo50.workers.dev";
+let PASS="";
+function masuk(){PASS=document.getElementById('pw').value;if(PASS!=="distire123"){alert("Password salah!");return;}
+document.getElementById('login').style.display='none';document.getElementById('isi').style.display='block';load();}
+async function load(){let r=await fetch(API+"/api/orders?pass="+PASS);let d=await r.json();
+document.getElementById('jml').innerText="Total pesanan: "+d.length;
+document.getElementById('list').innerHTML=d.map(o=>`<div class="card ${o.status==='Baru'?'baru':o.status==='Diproses'?'proses':'selesai'}">
+<b>${o.produk}</b><br>Harga: Rp ${o.harga.toLocaleString('id-ID')}<br>
+Tujuan: <b>${o.target}</b><br>Nama: ${o.nama} | WA: ${o.wa}<br>Bayar: ${o.bayar}<br>
+Waktu: ${new Date(o.waktu).toLocaleString('id-ID')}<br>Status: <b>${o.status}</b><br><br>
+<button style="background:#F59E0B" onclick="ubah('${o.id}','Diproses')">Diproses</button>
+<button style="background:#22C55E;color:white" onclick="ubah('${o.id}','Selesai')">✅ Selesai</button>
+<button style="background:#ddd" onclick="hapus('${o.id}')">Hapus</button></div>`).join('')||"<p>Belum ada pesanan</p>";}
+async function ubah(id,s){await fetch(API+"/api/update",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({pass:PASS,id,status:s})});load();}
+async function hapus(id){if(!confirm("Hapus?"))return;await fetch(API+"/api/delete",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({pass:PASS,id})});load();}
+</script></body></html>
