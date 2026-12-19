@@ -24,6 +24,7 @@ button.bayar{width:100%;padding:14px;margin-top:10px;border:none;border-radius:1
 .paybox{background:#FFF3CD;border:1px solid #FFC107;border-radius:10px;padding:12px;margin:10px 0}
 .paybox b{font-size:16px}
 .btnsalin{width:100%;padding:10px;margin-top:8px;border:none;border-radius:8px;background:#E11D48;color:white;font-weight:bold;font-size:14px}
+#previewBukti{max-width:100%;border-radius:10px;margin-top:8px;display:none}
 </style>
 </head>
 <body>
@@ -100,16 +101,21 @@ button.bayar{width:100%;padding:14px;margin-top:10px;border:none;border-radius:1
 <b>💰 CARA BAYAR:</b><br>
 1. TF ke <b>DANA: 085119043318</b><br>
 2. Nominal harus pas sesuai total di atas<br>
-3. Abis TF, klik KIRIM PESANAN di bawah
+3. Foto / screenshot bukti TF, upload di bawah
 <button class="btnsalin" onclick="salinDana()">📋 SALIN NOMOR DANA</button>
 </div>
+<b>Nama Pengirim DANA:</b><br>
+<input id="pengirim" placeholder="Nama di akun DANA kamu">
+<br><br><b>Upload Bukti TF:</b><br>
+<input type="file" id="buktiFile" accept="image/*" onchange="previewBukti(this)">
+<img id="previewBukti">
 <button class="bayar" id="btnKirim" onclick="kirimPesanan()">KIRIM PESANAN</button>
 </div>
 
 <script>
 const API="https://distore-app.ngabangaldo50.workers.dev";
 const DANA="085119043318";
-let harga=0, namaProduk='';
+let harga=0, namaProduk='', buktiData='';
 function gantiMenu(m){
 document.getElementById('menuFF').style.display=m=='ff'?'grid':'none';
 document.getElementById('menuML').style.display=m=='ml'?'grid':'none';
@@ -128,6 +134,25 @@ document.getElementById('produk').innerText=n+' - Rp '+h.toLocaleString('id-ID')
 function salinDana(){
 navigator.clipboard.writeText(DANA).then(()=>{alert('Nomor DANA tersalin: '+DANA)}).catch(()=>{alert('Nomor DANA: '+DANA)});
 }
+function previewBukti(inp){
+let f=inp.files[0]; if(!f) return;
+let r=new FileReader();
+r.onload=e=>{
+let img=new Image();
+img.onload=()=>{
+let c=document.createElement('canvas');
+let max=800, w=img.width, h=img.height;
+if(w>max){h=h*max/w; w=max;}
+c.width=w; c.height=h;
+c.getContext('2d').drawImage(img,0,0,w,h);
+buktiData=c.toDataURL('image/jpeg',0.7);
+let p=document.getElementById('previewBukti');
+p.src=buktiData; p.style.display='block';
+};
+img.src=e.target.result;
+};
+r.readAsDataURL(f);
+}
 function checkout(){
 let id=document.getElementById('iduser').value;
 if(!namaProduk){alert('Pilih produk dulu!');return;}
@@ -141,12 +166,15 @@ let target=document.getElementById('iduser').value;
 let nama=document.getElementById('nama').value.trim();
 let wa=document.getElementById('wa').value.trim();
 let bayar=document.getElementById('bayarMetode').value;
+let pengirim=document.getElementById('pengirim').value.trim();
 if(!nama||!wa){alert('Isi nama & WA dulu!');return;}
+if(!pengirim){alert('Isi Nama Pengirim DANA dulu!');return;}
+if(!buktiData){alert('Upload Bukti TF dulu!');return;}
 document.getElementById('btnKirim').innerText='MENGIRIM...';
 try{
-let r=await fetch(API+"/api/order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({produk:namaProduk,harga:harga,target:target,nama:nama,wa:wa,bayar:bayar})});
+let r=await fetch(API+"/api/order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({produk:namaProduk,harga:harga,target:target,nama:nama,wa:wa,bayar:bayar,pengirim:pengirim,bukti:buktiData})});
 let d=await r.json();
-alert('Pesanan terkirim! ID: '+d.id+'\nJANGAN LUPA TF Rp '+harga.toLocaleString('id-ID')+' ke DANA '+DANA+' biar langsung diproses!');
+alert('Pesanan terkirim! ID: '+d.id+'\nAdmin akan cek bukti TF kamu.');
 document.getElementById('bayar').style.display='none';
 }catch(e){alert('Gagal kirim, cek koneksi / backend belum aktif!');}
 document.getElementById('btnKirim').innerText='KIRIM PESANAN';
