@@ -6,6 +6,7 @@ input{width:92%;padding:12px;border-radius:10px;border:none;font-size:16px;margi
 button{padding:12px 16px;border:none;border-radius:10px;font-weight:bold;cursor:pointer}
 .card{background:white;color:#111;border-radius:12px;padding:14px;margin:12px 0}
 .baru{border-left:6px solid #E11D48}.proses{border-left:6px solid #F59E0B}.selesai{border-left:6px solid #22C55E;opacity:.7}
+.bukti{max-width:100%;border-radius:10px;margin-top:8px;border:1px solid #ddd}
 </style></head><body>
 <h2>🔐 DISTORE ADMIN</h2>
 <div id="login"><input id="pw" type="password" placeholder="Password admin"><br>
@@ -23,7 +24,9 @@ document.getElementById('jml').innerText="Total pesanan: "+d.length;
 document.getElementById('list').innerHTML=d.map(o=>`<div class="card ${o.status==='Baru'?'baru':o.status==='Diproses'?'proses':'selesai'}">
 <b>${o.produk}</b><br>Harga: Rp ${o.harga.toLocaleString('id-ID')}<br>
 Tujuan: <b>${o.target}</b><br>Nama: ${o.nama} | WA: ${o.wa}<br>Bayar: ${o.bayar}<br>
-Waktu: ${new Date(o.waktu).toLocaleString('id-ID')}<br>Status: <b>${o.status}</b><br><br>
+${o.pengirim?`Pengirim DANA: <b>${o.pengirim}</b><br>`:''}
+Waktu: ${new Date(o.waktu).toLocaleString('id-ID')}<br>Status: <b>${o.status}</b><br>
+${o.bukti?`<a href="${o.bukti}" target="_blank"><img class="bukti" src="${o.bukti}"><br><small>Klik foto untuk zoom</small></a>`:'<br><i>Belum ada bukti TF</i>'}<br><br>
 <button style="background:#F59E0B" onclick="ubah('${o.id}','Diproses')">Diproses</button>
 <button style="background:#22C55E;color:white" onclick="ubah('${o.id}','Selesai')">✅ Selesai</button>
 <button style="background:#ddd" onclick="hapus('${o.id}')">Hapus</button></div>`).join('')||"<p>Belum ada pesanan</p>";}
