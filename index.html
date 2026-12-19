@@ -7,31 +7,44 @@
 <style>
 body{font-family:Arial;margin:0;background:#0F172A;color:white;text-align:center}
 .header{background:#4F46E5;padding:20px;font-size:24px;font-weight:bold}
+.tabs{display:flex;margin:15px;gap:10px}
+.tab{flex:1;padding:14px;border-radius:12px;background:#334155;color:white;font-size:16px;font-weight:bold;border:2px solid transparent;cursor:pointer}
+.tab.active{background:#4F46E5;border-color:white}
 .card{background:white;color:black;margin:15px;border-radius:15px;padding:15px;text-align:left}
-.card b{font-size:18px}.card span{color:#4F46E5}
-button{width:100%;padding:12px;margin-top:8px;border:none;border-radius:10px;background:#4F46E5;color:white;font-size:16px;font-weight:bold}
-button.green{background:#22C55E}
+button.produk{width:100%;padding:14px;margin-top:8px;border:none;border-radius:10px;background:#4F46E5;color:white;font-size:16px;font-weight:bold}
+button.produk.pulsa{background:#F59E0B}
+button.green{width:100%;padding:14px;margin-top:8px;border:none;border-radius:10px;background:#22C55E;color:white;font-size:16px;font-weight:bold}
 input{width:95%;padding:12px;border-radius:10px;border:1px solid #ccc;font-size:16px}
 #bayar{display:none}
+#menuPulsa{display:none}
 </style>
 </head>
 <body>
 <div class="header">💎 DISTORE - Top Up Otomatis</div>
 
-<div class="card">
-<b>Pilih Produk:</b><br><br>
-<button onclick="pilih('70 Diamond FF - Rp 10.000',10000)">70 Diamond FF - Rp 10.000</button>
-<button onclick="pilih('100 Diamond FF - Rp 14.500',14500)">100 Diamond FF - Rp 14.500</button>
-<button onclick="pilih('140 Diamond FF - Rp 19.000',19000)">140 Diamond FF - Rp 19.000</button>
-<button onclick="pilih('Pulsa 5.000 - Rp 7.000',7000)">Pulsa 5.000 - Rp 7.000</button>
-<button onclick="pilih('Pulsa 10.000 - Rp 12.000',12000)">Pulsa 10.000 - Rp 12.000</button>
-<button onclick="pilih('Pulsa 20.000 - Rp 22.000',22000)">Pulsa 20.000 - Rp 22.000</button>
+<div class="tabs">
+<div class="tab active" id="tabDiamond" onclick="gantiMenu('diamond')">💎 DIAMOND</div>
+<div class="tab" id="tabPulsa" onclick="gantiMenu('pulsa')">📱 PULSA</div>
+</div>
+
+<div class="card" id="menuDiamond">
+<b>Pilih Diamond FF:</b><br>
+<button class="produk" onclick="pilih('70 Diamond FF - Rp 10.000',10000)">70 Diamond FF - Rp 10.000</button>
+<button class="produk" onclick="pilih('100 Diamond FF - Rp 14.500',14500)">100 Diamond FF - Rp 14.500</button>
+<button class="produk" onclick="pilih('140 Diamond FF - Rp 19.000',19000)">140 Diamond FF - Rp 19.000</button>
+</div>
+
+<div class="card" id="menuPulsa">
+<b>Pilih Pulsa:</b><br>
+<button class="produk pulsa" onclick="pilih('Pulsa 5.000 - Rp 7.000',7000)">Pulsa 5.000 - Rp 7.000</button>
+<button class="produk pulsa" onclick="pilih('Pulsa 10.000 - Rp 12.000',12000)">Pulsa 10.000 - Rp 12.000</button>
+<button class="produk pulsa" onclick="pilih('Pulsa 20.000 - Rp 22.000',22000)">Pulsa 20.000 - Rp 22.000</button>
 </div>
 
 <div class="card">
-<b>Produk Dipilih:</b><br><span id="produk">Belum pilih</span><br><br>
-<b>ID Game / No HP:</b><br>
-<input id="iduser" placeholder="Contoh: 123456789 / 0812xxxx">
+<b>Produk Dipilih:</b><br><span id="produk" style="color:#4F46E5">Belum pilih</span><br><br>
+<b id="labelId">ID Game:</b><br>
+<input id="iduser" placeholder="Isi ID Game">
 <br><br>
 <button class="green" onclick="checkout()">LANJUT BAYAR</button>
 </div>
@@ -40,11 +53,18 @@ input{width:95%;padding:12px;border-radius:10px;border:1px solid #ccc;font-size:
 <b>Konfirmasi Pembayaran</b><br>
 <span id="detail"></span><br><br>
 <button class="green" onclick="alert('Nanti disini muncul QRIS Tripay. Setelah bayar, API Grandvoucher kirim otomatis!')">BAYAR VIA QRIS</button>
-<p style="font-size:12px;color:gray">Status API: Menunggu persetujuan Grandvoucher. Nanti tempel API Key di sini.</p>
 </div>
 
 <script>
 let harga=0, nama='';
+function gantiMenu(m){
+document.getElementById('menuDiamond').style.display = m=='diamond' ? 'block' : 'none';
+document.getElementById('menuPulsa').style.display = m=='pulsa' ? 'block' : 'none';
+document.getElementById('tabDiamond').className = m=='diamond' ? 'tab active' : 'tab';
+document.getElementById('tabPulsa').className = m=='pulsa' ? 'tab active' : 'tab';
+document.getElementById('labelId').innerText = m=='diamond' ? 'ID Game:' : 'No HP:';
+document.getElementById('iduser').placeholder = m=='diamond' ? 'Isi ID Game' : 'Isi No HP, contoh 0812xxxx';
+}
 function pilih(n,h){nama=n;harga=h;document.getElementById('produk').innerText=n;}
 function checkout(){
 let id=document.getElementById('iduser').value;
