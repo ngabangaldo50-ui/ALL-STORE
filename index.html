@@ -91,7 +91,7 @@ button.bayar{width:100%;padding:14px;margin-top:10px;border:none;border-radius:1
 <br><br><b>No WA Kamu:</b><br>
 <input id="wa" placeholder="0812xxxx">
 <br><br><b>Bayar Via:</b><br>
-<select id="bayarMetode" onchange="gantiBayar()"><option>DANA</option><option>PULSA</option><option>GOPAY</option></select>
+<select id="bayarMetode" onchange="gantiBayar()"><option>DANA</option><option>PULSA (Hanya Telkomsel)</option><option>GOPAY</option></select>
 <button class="bayar" onclick="checkout()">LANJUT BAYAR</button>
 </div>
 
@@ -126,9 +126,9 @@ document.getElementById('iduser').placeholder=m=='pulsa'?'Isi No HP, contoh 0812
 }
 function gantiBayar(){
 let m=document.getElementById('bayarMetode').value;
-if(m=='PULSA'){
-document.getElementById('labelPengirim').innerText='No HP Pengirim Pulsa:';
-document.getElementById('pengirim').placeholder='No HP yang kirim pulsa, cth 0812xxxx';
+if(m.includes('PULSA')){
+document.getElementById('labelPengirim').innerText='No HP Pengirim Pulsa (Telkomsel):';
+document.getElementById('pengirim').placeholder='No Telkomsel yang kirim pulsa, cth 0812xxxx';
 }else if(m=='GOPAY'){
 document.getElementById('labelPengirim').innerText='Nama Pengirim GoPay:';
 document.getElementById('pengirim').placeholder='Nama di akun GoPay kamu';
@@ -169,8 +169,8 @@ let id=document.getElementById('iduser').value;
 if(!namaProduk){alert('Pilih produk dulu!');return;}
 if(!id){alert('Isi ID / No HP dulu!');return;}
 let m=document.getElementById('bayarMetode').value;
-if(m=='PULSA'){
-document.getElementById('caraBayar').innerHTML='Transfer Pulsa ke <b>'+DANA+'</b> (Harus Telkomsel juga!)<br><br><b>📱 TUTORIAL TF PULSA:</b><br><b>Cara 1 - Pake Kode (Paling Gampang):</b><br>1. Buka menu Telepon<br>2. Ketik <b>*858#</b> lalu Panggil<br>3. Pilih <b>1. Transfer Pulsa</b><br>4. Masukkan nomor: <b>'+DANA+'</b><br>5. Masukkan nominal sesuai total di atas<br>6. Konfirmasi, tunggu SMS berhasil<br><br><b>Cara 2 - Pake Aplikasi:</b><br>1. Buka <b>MyTelkomsel</b><br>2. Klik <b>Hadiah / Gift > Transfer Pulsa</b><br>3. Masukkan nomor: <b>'+DANA+'</b> + nominal<br>4. Klik Transfer<br><br><b>Cara 3 - Pake SMS:</b><br>Ketik: <b>TPULSA (spasi) NOMINAL (spasi) '+DANA+'</b><br>Contoh: TPULSA 20000 '+DANA+'<br>Kirim ke <b>858</b><br><br>Abis itu screenshot SMS bukti-nya, upload di bawah!';
+if(m.includes('PULSA')){
+document.getElementById('caraBayar').innerHTML='⚠️ <b>HANYA UNTUK TELKOMSEL!</b><br>By.U, XL, Axis, Indosat, Tri TIDAK BISA transfer pulsa. Kalo kamu By.U, pilih DANA / GoPay aja.<br><br>Transfer Pulsa ke <b>'+DANA+'</b> (Nomor By.U Admin, tapi pengirim harus Telkomsel)<br><br><b>📱 TUTORIAL TF PULSA (Telkomsel -> By.U):</b><br><b>Cara 1 - Pake Kode *858#:</b><br>1. Buka Telepon<br>2. Ketik <b>*858#</b> lalu Panggil<br>3. Pilih <b>1. Transfer Pulsa</b><br>4. Masukkan nomor: <b>'+DANA+'</b><br>5. Masukkan nominal sesuai total di atas<br>6. Konfirmasi, tunggu SMS berhasil<br><br><b>Cara 2 - Pake MyTelkomsel:</b><br>1. Buka <b>MyTelkomsel</b><br>2. Klik <b>Hadiah / Gift > Transfer Pulsa</b><br>3. Masukkan nomor: <b>'+DANA+'</b> + nominal<br>4. Klik Transfer<br><br><b>Cara 3 - Pake SMS:</b><br>Ketik: <b>TPULSA (spasi) NOMINAL (spasi) '+DANA+'</b><br>Contoh: TPULSA 20000 '+DANA+'<br>Kirim ke <b>858</b><br><br>Abis itu screenshot SMS bukti-nya, upload di bawah!';
 }else if(m=='GOPAY'){
 document.getElementById('caraBayar').innerHTML='TF ke <b>GoPay: '+DANA+'</b><br><br><b>📱 TUTORIAL TF GOPAY:</b><br>1. Buka aplikasi <b>GoPay / Gojek</b><br>2. Klik <b>Transfer / Bayar</b><br>3. Pilih <b>Ke Nomor HP / GoPay</b><br>4. Masukkan nomor: <b>'+DANA+'</b><br>5. Masukkan nominal sesuai total di atas<br>6. Konfirmasi & masukkan PIN<br>7. Screenshot bukti-nya, upload di bawah!';
 }else{
