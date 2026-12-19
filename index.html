@@ -91,20 +91,18 @@ button.bayar{width:100%;padding:14px;margin-top:10px;border:none;border-radius:1
 <br><br><b>No WA Kamu:</b><br>
 <input id="wa" placeholder="0812xxxx">
 <br><br><b>Bayar Via:</b><br>
-<select id="bayarMetode"><option>DANA</option></select>
+<select id="bayarMetode" onchange="gantiBayar()"><option>DANA</option><option>PULSA</option><option>GOPAY</option></select>
 <button class="bayar" onclick="checkout()">LANJUT BAYAR</button>
 </div>
 
 <div class="card" id="bayar">
 <b>Konfirmasi Pembayaran</b><br><span id="detail"></span><br>
-<div class="paybox">
+<div class="paybox" id="paybox">
 <b>💰 CARA BAYAR:</b><br>
-1. TF ke <b>DANA: 085119043318</b><br>
-2. Nominal harus pas sesuai total di atas<br>
-3. Foto / screenshot bukti TF, upload di bawah
-<button class="btnsalin" onclick="salinDana()">📋 SALIN NOMOR DANA</button>
+<div id="caraBayar"></div>
+<button class="btnsalin" onclick="salinDana()">📋 SALIN NOMOR</button>
 </div>
-<b>Nama Pengirim DANA:</b><br>
+<b id="labelPengirim">Nama Pengirim DANA:</b><br>
 <input id="pengirim" placeholder="Nama di akun DANA kamu">
 <br><br><b>Upload Bukti TF:</b><br>
 <input type="file" id="buktiFile" accept="image/*" onchange="previewBukti(this)">
@@ -126,13 +124,26 @@ document.getElementById('tabPulsa').className=m=='pulsa'?'tab active':'tab';
 document.getElementById('labelId').innerText=m=='pulsa'?'No HP:':m=='ml'?'ID Game + Server (cth: 12345(1234)):':'ID Game:';
 document.getElementById('iduser').placeholder=m=='pulsa'?'Isi No HP, contoh 0812xxxx':'Isi ID Game';
 }
+function gantiBayar(){
+let m=document.getElementById('bayarMetode').value;
+if(m=='PULSA'){
+document.getElementById('labelPengirim').innerText='No HP Pengirim Pulsa:';
+document.getElementById('pengirim').placeholder='No HP yang kirim pulsa, cth 0812xxxx';
+}else if(m=='GOPAY'){
+document.getElementById('labelPengirim').innerText='Nama Pengirim GoPay:';
+document.getElementById('pengirim').placeholder='Nama di akun GoPay kamu';
+}else{
+document.getElementById('labelPengirim').innerText='Nama Pengirim DANA:';
+document.getElementById('pengirim').placeholder='Nama di akun DANA kamu';
+}
+}
 function pilih(el,n,h){
 document.querySelectorAll('.item').forEach(e=>e.classList.remove('pilih'));
 el.classList.add('pilih');namaProduk=n;harga=h;
 document.getElementById('produk').innerText=n+' - Rp '+h.toLocaleString('id-ID');
 }
 function salinDana(){
-navigator.clipboard.writeText(DANA).then(()=>{alert('Nomor DANA tersalin: '+DANA)}).catch(()=>{alert('Nomor DANA: '+DANA)});
+navigator.clipboard.writeText(DANA).then(()=>{alert('Nomor tersalin: '+DANA)}).catch(()=>{alert('Nomor: '+DANA)});
 }
 function previewBukti(inp){
 let f=inp.files[0]; if(!f) return;
@@ -157,8 +168,16 @@ function checkout(){
 let id=document.getElementById('iduser').value;
 if(!namaProduk){alert('Pilih produk dulu!');return;}
 if(!id){alert('Isi ID / No HP dulu!');return;}
+let m=document.getElementById('bayarMetode').value;
+if(m=='PULSA'){
+document.getElementById('caraBayar').innerHTML='1. Transfer Pulsa ke <b>'+DANA+'</b> (Telkomsel)<br>2. Nominal harus pas sesuai total di atas<br>3. Foto / screenshot bukti transfer pulsa, upload di bawah';
+}else if(m=='GOPAY'){
+document.getElementById('caraBayar').innerHTML='1. TF ke <b>GoPay: '+DANA+'</b><br>2. Nominal harus pas sesuai total di atas<br>3. Foto / screenshot bukti TF, upload di bawah';
+}else{
+document.getElementById('caraBayar').innerHTML='1. TF ke <b>DANA: '+DANA+'</b><br>2. Nominal harus pas sesuai total di atas<br>3. Foto / screenshot bukti TF, upload di bawah';
+}
 document.getElementById('bayar').style.display='block';
-document.getElementById('detail').innerText=namaProduk+' | Tujuan: '+id+' | Total: Rp '+harga.toLocaleString('id-ID');
+document.getElementById('detail').innerText=namaProduk+' | Tujuan: '+id+' | Total: Rp '+harga.toLocaleString('id-ID')+' | Bayar: '+m;
 window.scrollTo(0,document.body.scrollHeight);
 }
 async function kirimPesanan(){
@@ -168,17 +187,18 @@ let wa=document.getElementById('wa').value.trim();
 let bayar=document.getElementById('bayarMetode').value;
 let pengirim=document.getElementById('pengirim').value.trim();
 if(!nama||!wa){alert('Isi nama & WA dulu!');return;}
-if(!pengirim){alert('Isi Nama Pengirim DANA dulu!');return;}
+if(!pengirim){alert('Isi Nama / No HP Pengirim dulu!');return;}
 if(!buktiData){alert('Upload Bukti TF dulu!');return;}
 document.getElementById('btnKirim').innerText='MENGIRIM...';
 try{
 let r=await fetch(API+"/api/order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({produk:namaProduk,harga:harga,target:target,nama:nama,wa:wa,bayar:bayar,pengirim:pengirim,bukti:buktiData})});
 let d=await r.json();
-alert('Pesanan terkirim! ID: '+d.id+'\nAdmin akan cek bukti TF kamu.');
+alert('Pesanan terkirim! ID: '+d.id+'\nAdmin akan cek bukti '+bayar+' kamu.');
 document.getElementById('bayar').style.display='none';
 }catch(e){alert('Gagal kirim, cek koneksi / backend belum aktif!');}
 document.getElementById('btnKirim').innerText='KIRIM PESANAN';
 }
+gantiBayar();
 </script>
 </body>
 </html>
