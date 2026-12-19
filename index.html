@@ -21,6 +21,9 @@ input,select{width:94%;padding:12px;border-radius:10px;border:1px solid #ccc;fon
 button.bayar{width:100%;padding:14px;margin-top:10px;border:none;border-radius:10px;background:#22C55E;color:white;font-size:17px;font-weight:bold}
 #bayar{display:none}
 #menuML,#menuPulsa{display:none}
+.paybox{background:#FFF3CD;border:1px solid #FFC107;border-radius:10px;padding:12px;margin:10px 0}
+.paybox b{font-size:16px}
+.btnsalin{width:100%;padding:10px;margin-top:8px;border:none;border-radius:8px;background:#E11D48;color:white;font-weight:bold;font-size:14px}
 </style>
 </head>
 <body>
@@ -87,18 +90,25 @@ button.bayar{width:100%;padding:14px;margin-top:10px;border:none;border-radius:1
 <br><br><b>No WA Kamu:</b><br>
 <input id="wa" placeholder="0812xxxx">
 <br><br><b>Bayar Via:</b><br>
-<select id="bayarMetode"><option>DANA</option><option>GOPAY</option></select>
+<select id="bayarMetode"><option>DANA</option></select>
 <button class="bayar" onclick="checkout()">LANJUT BAYAR</button>
 </div>
 
 <div class="card" id="bayar">
 <b>Konfirmasi Pembayaran</b><br><span id="detail"></span><br>
-<p style="font-size:13px;color:#666">Transfer ke DANA / GOPAY sesuai pilihan, lalu klik kirim. Pesanan langsung masuk ke Admin DISTORE.</p>
+<div class="paybox">
+<b>💰 CARA BAYAR:</b><br>
+1. TF ke <b>DANA: 085119043318</b><br>
+2. Nominal harus pas sesuai total di atas<br>
+3. Abis TF, klik KIRIM PESANAN di bawah
+<button class="btnsalin" onclick="salinDana()">📋 SALIN NOMOR DANA</button>
+</div>
 <button class="bayar" id="btnKirim" onclick="kirimPesanan()">KIRIM PESANAN</button>
 </div>
 
 <script>
 const API="https://distore-app.ngabangaldo50.workers.dev";
+const DANA="085119043318";
 let harga=0, namaProduk='';
 function gantiMenu(m){
 document.getElementById('menuFF').style.display=m=='ff'?'grid':'none';
@@ -114,6 +124,9 @@ function pilih(el,n,h){
 document.querySelectorAll('.item').forEach(e=>e.classList.remove('pilih'));
 el.classList.add('pilih');namaProduk=n;harga=h;
 document.getElementById('produk').innerText=n+' - Rp '+h.toLocaleString('id-ID');
+}
+function salinDana(){
+navigator.clipboard.writeText(DANA).then(()=>{alert('Nomor DANA tersalin: '+DANA)}).catch(()=>{alert('Nomor DANA: '+DANA)});
 }
 function checkout(){
 let id=document.getElementById('iduser').value;
@@ -133,7 +146,7 @@ document.getElementById('btnKirim').innerText='MENGIRIM...';
 try{
 let r=await fetch(API+"/api/order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({produk:namaProduk,harga:harga,target:target,nama:nama,wa:wa,bayar:bayar})});
 let d=await r.json();
-alert('Pesanan terkirim! ID: '+d.id+'\nSilakan transfer via '+bayar+', admin akan proses.');
+alert('Pesanan terkirim! ID: '+d.id+'\nJANGAN LUPA TF Rp '+harga.toLocaleString('id-ID')+' ke DANA '+DANA+' biar langsung diproses!');
 document.getElementById('bayar').style.display='none';
 }catch(e){alert('Gagal kirim, cek koneksi / backend belum aktif!');}
 document.getElementById('btnKirim').innerText='KIRIM PESANAN';
