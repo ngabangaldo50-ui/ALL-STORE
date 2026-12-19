@@ -21,7 +21,7 @@ input,select{width:94%;padding:12px;border-radius:10px;border:1px solid #ccc;fon
 button.bayar{width:100%;padding:14px;margin-top:10px;border:none;border-radius:10px;background:#22C55E;color:white;font-size:17px;font-weight:bold}
 #bayar{display:none}
 #menuML,#menuPulsa{display:none}
-.paybox{background:#FFF3CD;border:1px solid #FFC107;border-radius:10px;padding:12px;margin:10px 0}
+.paybox{background:#FFF3CD;border:1px solid #FFC107;border-radius:10px;padding:12px;margin:10px 0;line-height:1.5;font-size:14px}
 .paybox b{font-size:16px}
 .btnsalin{width:100%;padding:10px;margin-top:8px;border:none;border-radius:8px;background:#E11D48;color:white;font-weight:bold;font-size:14px}
 #previewBukti{max-width:100%;border-radius:10px;margin-top:8px;display:none}
@@ -170,11 +170,11 @@ if(!namaProduk){alert('Pilih produk dulu!');return;}
 if(!id){alert('Isi ID / No HP dulu!');return;}
 let m=document.getElementById('bayarMetode').value;
 if(m=='PULSA'){
-document.getElementById('caraBayar').innerHTML='1. Transfer Pulsa ke <b>'+DANA+'</b> (Telkomsel)<br>2. Nominal harus pas sesuai total di atas<br>3. Foto / screenshot bukti transfer pulsa, upload di bawah';
+document.getElementById('caraBayar').innerHTML='Transfer Pulsa ke <b>'+DANA+'</b> (Harus Telkomsel juga!)<br><br><b>📱 TUTORIAL TF PULSA:</b><br><b>Cara 1 - Pake Kode (Paling Gampang):</b><br>1. Buka menu Telepon<br>2. Ketik <b>*858#</b> lalu Panggil<br>3. Pilih <b>1. Transfer Pulsa</b><br>4. Masukkan nomor: <b>'+DANA+'</b><br>5. Masukkan nominal sesuai total di atas<br>6. Konfirmasi, tunggu SMS berhasil<br><br><b>Cara 2 - Pake Aplikasi:</b><br>1. Buka <b>MyTelkomsel</b><br>2. Klik <b>Hadiah / Gift > Transfer Pulsa</b><br>3. Masukkan nomor: <b>'+DANA+'</b> + nominal<br>4. Klik Transfer<br><br><b>Cara 3 - Pake SMS:</b><br>Ketik: <b>TPULSA (spasi) NOMINAL (spasi) '+DANA+'</b><br>Contoh: TPULSA 20000 '+DANA+'<br>Kirim ke <b>858</b><br><br>Abis itu screenshot SMS bukti-nya, upload di bawah!';
 }else if(m=='GOPAY'){
-document.getElementById('caraBayar').innerHTML='1. TF ke <b>GoPay: '+DANA+'</b><br>2. Nominal harus pas sesuai total di atas<br>3. Foto / screenshot bukti TF, upload di bawah';
+document.getElementById('caraBayar').innerHTML='TF ke <b>GoPay: '+DANA+'</b><br><br><b>📱 TUTORIAL TF GOPAY:</b><br>1. Buka aplikasi <b>GoPay / Gojek</b><br>2. Klik <b>Transfer / Bayar</b><br>3. Pilih <b>Ke Nomor HP / GoPay</b><br>4. Masukkan nomor: <b>'+DANA+'</b><br>5. Masukkan nominal sesuai total di atas<br>6. Konfirmasi & masukkan PIN<br>7. Screenshot bukti-nya, upload di bawah!';
 }else{
-document.getElementById('caraBayar').innerHTML='1. TF ke <b>DANA: '+DANA+'</b><br>2. Nominal harus pas sesuai total di atas<br>3. Foto / screenshot bukti TF, upload di bawah';
+document.getElementById('caraBayar').innerHTML='TF ke <b>DANA: '+DANA+'</b><br><br><b>📱 TUTORIAL TF DANA:</b><br>1. Buka aplikasi <b>DANA</b><br>2. Klik <b>Kirim / Send</b><br>3. Pilih <b>Kirim ke Nomor HP</b><br>4. Masukkan nomor: <b>'+DANA+'</b><br>5. Masukkan nominal sesuai total di atas<br>6. Konfirmasi & masukkan PIN<br>7. Screenshot bukti-nya, upload di bawah!';
 }
 document.getElementById('bayar').style.display='block';
 document.getElementById('detail').innerText=namaProduk+' | Tujuan: '+id+' | Total: Rp '+harga.toLocaleString('id-ID')+' | Bayar: '+m;
