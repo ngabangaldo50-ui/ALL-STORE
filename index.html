@@ -8,8 +8,8 @@
 body{font-family:Arial;margin:0;background:#F1F5F9;padding-bottom:20px}
 .header{background:#E11D48;padding:16px 15px;color:white;display:flex;align-items:center;gap:15px;font-size:22px;font-weight:bold;position:sticky;top:0}
 .header span{font-size:28px;cursor:pointer}
-.tabs{display:flex;gap:10px;padding:12px}
-.tab{flex:1;padding:13px;border-radius:12px;background:white;color:#333;font-weight:bold;text-align:center;box-shadow:0 1px 4px #ccc;cursor:pointer}
+.tabs{display:flex;gap:8px;padding:12px}
+.tab{flex:1;padding:12px;border-radius:12px;background:white;color:#333;font-weight:bold;text-align:center;box-shadow:0 1px 4px #ccc;cursor:pointer;font-size:13px}
 .tab.active{background:#E11D48;color:white}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 12px}
 .item{background:white;border-radius:12px;padding:14px;text-align:left;box-shadow:0 1px 4px #ddd;cursor:pointer;border:2px solid transparent}
@@ -17,38 +17,56 @@ body{font-family:Arial;margin:0;background:#F1F5F9;padding-bottom:20px}
 .item p{color:#E11D48;font-weight:bold;font-size:17px;margin:8px 0 0}
 .item.pilih{border-color:#E11D48;background:#FFF1F2}
 .card{background:white;margin:12px;border-radius:12px;padding:15px;text-align:left;box-shadow:0 1px 4px #ddd}
-input{width:94%;padding:12px;border-radius:10px;border:1px solid #ccc;font-size:16px}
+input,select{width:94%;padding:12px;border-radius:10px;border:1px solid #ccc;font-size:16px;margin-top:5px}
 button.bayar{width:100%;padding:14px;margin-top:10px;border:none;border-radius:10px;background:#22C55E;color:white;font-size:17px;font-weight:bold}
 #bayar{display:none}
-#menuPulsa{display:none}
+#menuML,#menuPulsa{display:none}
 </style>
 </head>
 <body>
-<div class="header"><span onclick="alert('Kembali ke Beranda')">←</span> Kembali</div>
+<div class="header"><span onclick="alert('Kembali ke Beranda')">←</span> DISTORE</div>
 
 <div class="tabs">
-<div class="tab active" id="tabDiamond" onclick="gantiMenu('diamond')">💎 DIAMOND FF</div>
+<div class="tab active" id="tabFF" onclick="gantiMenu('ff')">💎 FF</div>
+<div class="tab" id="tabML" onclick="gantiMenu('ml')">🎮 ML</div>
 <div class="tab" id="tabPulsa" onclick="gantiMenu('pulsa')">📱 PULSA</div>
 </div>
 
-<div class="grid" id="menuDiamond">
-<div class="item" onclick="pilih(this,'5 Diamond Free Fire',1000)"><b>5 Diamond Free Fire</b><p>Rp 1.000</p></div>
-<div class="item" onclick="pilih(this,'10 Diamond Free Fire',2000)"><b>10 Diamond Free Fire</b><p>Rp 2.000</p></div>
-<div class="item" onclick="pilih(this,'12 Diamond Free Fire',2500)"><b>12 Diamond Free Fire</b><p>Rp 2.500</p></div>
-<div class="item" onclick="pilih(this,'15 Diamond Free Fire',3000)"><b>15 Diamond Free Fire</b><p>Rp 3.000</p></div>
-<div class="item" onclick="pilih(this,'20 Diamond Free Fire',4000)"><b>20 Diamond Free Fire</b><p>Rp 4.000</p></div>
-<div class="item" onclick="pilih(this,'25 Diamond Free Fire',5000)"><b>25 Diamond Free Fire</b><p>Rp 5.000</p></div>
-<div class="item" onclick="pilih(this,'30 Diamond Free Fire',6000)"><b>30 Diamond Free Fire</b><p>Rp 6.000</p></div>
-<div class="item" onclick="pilih(this,'40 Diamond Free Fire',7500)"><b>40 Diamond Free Fire</b><p>Rp 7.500</p></div>
-<div class="item" onclick="pilih(this,'50 Diamond Free Fire',8000)"><b>50 Diamond Free Fire</b><p>Rp 8.000</p></div>
-<div class="item" onclick="pilih(this,'55 Diamond Free Fire',8500)"><b>55 Diamond Free Fire</b><p>Rp 8.500</p></div>
-<div class="item" onclick="pilih(this,'70 Diamond Free Fire',10000)"><b>70 Diamond Free Fire</b><p>Rp 10.000</p></div>
-<div class="item" onclick="pilih(this,'75 Diamond Free Fire',11000)"><b>75 Diamond Free Fire</b><p>Rp 11.000</p></div>
-<div class="item" onclick="pilih(this,'80 Diamond Free Fire',12000)"><b>80 Diamond Free Fire</b><p>Rp 12.000</p></div>
-<div class="item" onclick="pilih(this,'90 Diamond Free Fire',13500)"><b>90 Diamond Free Fire</b><p>Rp 13.500</p></div>
-<div class="item" onclick="pilih(this,'100 Diamond Free Fire',15000)"><b>100 Diamond Free Fire</b><p>Rp 15.000</p></div>
-<div class="item" onclick="pilih(this,'120 Diamond Free Fire',17500)"><b>120 Diamond Free Fire</b><p>Rp 17.500</p></div>
-<div class="item" onclick="pilih(this,'140 Diamond Free Fire',20000)"><b>140 Diamond Free Fire</b><p>Rp 20.000</p></div>
+<div class="grid" id="menuFF">
+<div class="item" onclick="pilih(this,'5 Diamond Free Fire',1000)"><b>5 Diamond FF</b><p>Rp 1.000</p></div>
+<div class="item" onclick="pilih(this,'10 Diamond Free Fire',2000)"><b>10 Diamond FF</b><p>Rp 2.000</p></div>
+<div class="item" onclick="pilih(this,'12 Diamond Free Fire',2500)"><b>12 Diamond FF</b><p>Rp 2.500</p></div>
+<div class="item" onclick="pilih(this,'15 Diamond Free Fire',3000)"><b>15 Diamond FF</b><p>Rp 3.000</p></div>
+<div class="item" onclick="pilih(this,'20 Diamond Free Fire',4000)"><b>20 Diamond FF</b><p>Rp 4.000</p></div>
+<div class="item" onclick="pilih(this,'25 Diamond Free Fire',5000)"><b>25 Diamond FF</b><p>Rp 5.000</p></div>
+<div class="item" onclick="pilih(this,'30 Diamond Free Fire',6000)"><b>30 Diamond FF</b><p>Rp 6.000</p></div>
+<div class="item" onclick="pilih(this,'40 Diamond Free Fire',7500)"><b>40 Diamond FF</b><p>Rp 7.500</p></div>
+<div class="item" onclick="pilih(this,'50 Diamond Free Fire',8000)"><b>50 Diamond FF</b><p>Rp 8.000</p></div>
+<div class="item" onclick="pilih(this,'55 Diamond Free Fire',8500)"><b>55 Diamond FF</b><p>Rp 8.500</p></div>
+<div class="item" onclick="pilih(this,'70 Diamond Free Fire',10000)"><b>70 Diamond FF</b><p>Rp 10.000</p></div>
+<div class="item" onclick="pilih(this,'75 Diamond Free Fire',11000)"><b>75 Diamond FF</b><p>Rp 11.000</p></div>
+<div class="item" onclick="pilih(this,'80 Diamond Free Fire',12000)"><b>80 Diamond FF</b><p>Rp 12.000</p></div>
+<div class="item" onclick="pilih(this,'90 Diamond Free Fire',13500)"><b>90 Diamond FF</b><p>Rp 13.500</p></div>
+<div class="item" onclick="pilih(this,'100 Diamond Free Fire',15000)"><b>100 Diamond FF</b><p>Rp 15.000</p></div>
+<div class="item" onclick="pilih(this,'120 Diamond Free Fire',17500)"><b>120 Diamond FF</b><p>Rp 17.500</p></div>
+<div class="item" onclick="pilih(this,'140 Diamond Free Fire',20000)"><b>140 Diamond FF</b><p>Rp 20.000</p></div>
+</div>
+
+<div class="grid" id="menuML">
+<div class="item" onclick="pilih(this,'5 Diamond Mobile Legends',1500)"><b>5 Diamond ML</b><p>Rp 1.500</p></div>
+<div class="item" onclick="pilih(this,'11 Diamond Mobile Legends',3000)"><b>11 Diamond ML</b><p>Rp 3.000</p></div>
+<div class="item" onclick="pilih(this,'14 Diamond Mobile Legends',4000)"><b>14 Diamond ML</b><p>Rp 4.000</p></div>
+<div class="item" onclick="pilih(this,'22 Diamond Mobile Legends',6000)"><b>22 Diamond ML</b><p>Rp 6.000</p></div>
+<div class="item" onclick="pilih(this,'33 Diamond Mobile Legends',9000)"><b>33 Diamond ML</b><p>Rp 9.000</p></div>
+<div class="item" onclick="pilih(this,'56 Diamond Mobile Legends',15000)"><b>56 Diamond ML</b><p>Rp 15.000</p></div>
+<div class="item" onclick="pilih(this,'86 Diamond Mobile Legends',22000)"><b>86 Diamond ML</b><p>Rp 22.000</p></div>
+<div class="item" onclick="pilih(this,'112 Diamond Mobile Legends',29000)"><b>112 Diamond ML</b><p>Rp 29.000</p></div>
+<div class="item" onclick="pilih(this,'172 Diamond Mobile Legends',43000)"><b>172 Diamond ML</b><p>Rp 43.000</p></div>
+<div class="item" onclick="pilih(this,'257 Diamond Mobile Legends',63000)"><b>257 Diamond ML</b><p>Rp 63.000</p></div>
+<div class="item" onclick="pilih(this,'344 Diamond Mobile Legends',84000)"><b>344 Diamond ML</b><p>Rp 84.000</p></div>
+<div class="item" onclick="pilih(this,'514 Diamond Mobile Legends',125000)"><b>514 Diamond ML</b><p>Rp 125.000</p></div>
+<div class="item" onclick="pilih(this,'Weekly Diamond Pass ML',28000)"><b>Weekly Pass ML</b><p>Rp 28.000</p></div>
+<div class="item" onclick="pilih(this,'Twilight Pass ML',140000)"><b>Twilight Pass ML</b><p>Rp 140.000</p></div>
 </div>
 
 <div class="grid" id="menuPulsa">
@@ -64,36 +82,61 @@ button.bayar{width:100%;padding:14px;margin-top:10px;border:none;border-radius:1
 <b>Produk Dipilih:</b><br><span id="produk" style="color:#E11D48;font-weight:bold">Belum pilih</span><br><br>
 <b id="labelId">ID Game:</b><br>
 <input id="iduser" placeholder="Isi ID Game">
+<br><br><b>Nama Kamu:</b><br>
+<input id="nama" placeholder="Nama kamu">
+<br><br><b>No WA Kamu:</b><br>
+<input id="wa" placeholder="0812xxxx">
+<br><br><b>Bayar Via:</b><br>
+<select id="bayarMetode"><option>DANA</option><option>GOPAY</option></select>
 <button class="bayar" onclick="checkout()">LANJUT BAYAR</button>
 </div>
 
 <div class="card" id="bayar">
 <b>Konfirmasi Pembayaran</b><br><span id="detail"></span><br>
-<button class="bayar" onclick="alert('Nanti disini muncul QRIS Tripay. Setelah bayar, API Grandvoucher kirim otomatis!')">BAYAR VIA QRIS</button>
+<p style="font-size:13px;color:#666">Transfer ke DANA / GOPAY sesuai pilihan, lalu klik kirim. Pesanan langsung masuk ke Admin DISTORE.</p>
+<button class="bayar" id="btnKirim" onclick="kirimPesanan()">KIRIM PESANAN</button>
 </div>
 
 <script>
-let harga=0, nama='';
+const API="https://distore-app.ngabangaldo50.workers.dev";
+let harga=0, namaProduk='';
 function gantiMenu(m){
-document.getElementById('menuDiamond').style.display=m=='diamond'?'grid':'none';
+document.getElementById('menuFF').style.display=m=='ff'?'grid':'none';
+document.getElementById('menuML').style.display=m=='ml'?'grid':'none';
 document.getElementById('menuPulsa').style.display=m=='pulsa'?'grid':'none';
-document.getElementById('tabDiamond').className=m=='diamond'?'tab active':'tab';
+document.getElementById('tabFF').className=m=='ff'?'tab active':'tab';
+document.getElementById('tabML').className=m=='ml'?'tab active':'tab';
 document.getElementById('tabPulsa').className=m=='pulsa'?'tab active':'tab';
-document.getElementById('labelId').innerText=m=='diamond'?'ID Game:':'No HP:';
-document.getElementById('iduser').placeholder=m=='diamond'?'Isi ID Game':'Isi No HP, contoh 0812xxxx';
+document.getElementById('labelId').innerText=m=='pulsa'?'No HP:':m=='ml'?'ID Game + Server (cth: 12345(1234)):':'ID Game:';
+document.getElementById('iduser').placeholder=m=='pulsa'?'Isi No HP, contoh 0812xxxx':'Isi ID Game';
 }
 function pilih(el,n,h){
 document.querySelectorAll('.item').forEach(e=>e.classList.remove('pilih'));
-el.classList.add('pilih');nama=n;harga=h;
+el.classList.add('pilih');namaProduk=n;harga=h;
 document.getElementById('produk').innerText=n+' - Rp '+h.toLocaleString('id-ID');
 }
 function checkout(){
 let id=document.getElementById('iduser').value;
-if(!nama){alert('Pilih produk dulu!');return;}
+if(!namaProduk){alert('Pilih produk dulu!');return;}
 if(!id){alert('Isi ID / No HP dulu!');return;}
 document.getElementById('bayar').style.display='block';
-document.getElementById('detail').innerText=nama+' | Tujuan: '+id+' | Total: Rp '+harga.toLocaleString('id-ID');
+document.getElementById('detail').innerText=namaProduk+' | Tujuan: '+id+' | Total: Rp '+harga.toLocaleString('id-ID');
 window.scrollTo(0,document.body.scrollHeight);
+}
+async function kirimPesanan(){
+let target=document.getElementById('iduser').value;
+let nama=document.getElementById('nama').value.trim();
+let wa=document.getElementById('wa').value.trim();
+let bayar=document.getElementById('bayarMetode').value;
+if(!nama||!wa){alert('Isi nama & WA dulu!');return;}
+document.getElementById('btnKirim').innerText='MENGIRIM...';
+try{
+let r=await fetch(API+"/api/order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({produk:namaProduk,harga:harga,target:target,nama:nama,wa:wa,bayar:bayar})});
+let d=await r.json();
+alert('Pesanan terkirim! ID: '+d.id+'\nSilakan transfer via '+bayar+', admin akan proses.');
+document.getElementById('bayar').style.display='none';
+}catch(e){alert('Gagal kirim, cek koneksi / backend belum aktif!');}
+document.getElementById('btnKirim').innerText='KIRIM PESANAN';
 }
 </script>
 </body>
